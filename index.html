@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChitPlay Portal — Name Swapper, Ramudu Seetha &amp; Show</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Formal Editorial) & Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — STORM GRAY (#2C3540), PALE SKY (#DCE7F0), SUN YELLOW (#FFD21F)
+       ========================================================================= */
+    :root {
+      --bg-canvas: #F9F7F1;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #DCE7F0;
+      --bg-stage: #2C3540;
+      --border-color: #C3D4E3;
+      --border-strong: #2C3540;
+      --text-main: #2C3540;
+      --text-muted: #526070;
+      --accent-text: #B8860B;
+      --primary-bg: #2C3540;
+      --primary-hover: #1E252D;
+      --primary-ink: #FFD21F;
+      --sun-yellow: #FFD21F;
+      --pale-sky: #DCE7F0;
+      --storm-gray: #2C3540;
+      --paper-surface: #FFFFFF;
+      --paper-line: #DCE7F0;
+      --bowl-rim: #2C3540;
+      --bowl-inner: #DCE7F0;
+      --stage-text: #FFFFFF;
+      --stage-highlight: #FFD21F;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.dark {
+      --bg-canvas: #171717;
+      --bg-card: #211F1D;
+      --bg-subtle: #2A2623;
+      --bg-stage: #1D1B19;
+      --border-color: #3E3832;
+      --border-strong: #C9822B;
+      --text-main: #F7F2E7;
+      --text-muted: #AFA598;
+      --accent-text: #FFD21F;
+      --primary-bg: #C9822B;
+      --primary-hover: #B27020;
+      --primary-ink: #171717;
+      --sun-yellow: #FFD21F;
+      --pale-sky: #2A2623;
+      --storm-gray: #171717;
+      --paper-surface: #25221F;
+      --paper-line: rgba(255, 210, 31, 0.14);
+      --bowl-rim: #C9822B;
+      --bowl-inner: #221F1C;
+      --stage-text: #F7F2E7;
+      --stage-highlight: #FFD21F;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      margin: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 220ms var(--ease-smooth), color 220ms var(--ease-smooth);
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* =========================================================================
+       2. STATIC RESPONSIVE BACKGROUNDS (DESKTOP: image_1b2115 | MOBILE: image_4cd66b)
+       ========================================================================= */
+    .landing-backdrop {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background-color: #F9F7F1;
+      background-image: url('images/bg.png');
+      background-size: cover;
+      background-position: right bottom;
+      background-repeat: no-repeat;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .landing-backdrop {
+        background-image: url('images/mobile.png');
+        background-position: center bottom;
+      }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .landing-backdrop {
+        background-image: url('images/tablet.png');
+        background-position: center bottom;
+
+      }
+    }
+
+    html.dark .landing-backdrop {
+      background-color: #171717;
+    }
+
+    .landing-foreground {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      background: transparent;
+    }
+
+    html.dark .landing-foreground {
+      background: rgba(23, 23, 23, 0.82);
+    }
+
+    /* Pure Text Accent (No Background Box/Pill Behind Text) */
+    .hero-accent-text {
+      color: var(--accent-text);
+      text-shadow: 0 1px 0 rgba(44, 53, 64, 0.14);
+    }
+
+    html.dark .hero-accent-text {
+      color: #FFD21F;
+      text-shadow: none;
+    }
+
+    /* =========================================================================
+       3. SURFACES, BUTTONS, PAPER SLIP & CIRCULAR BOWL
+       ========================================================================= */
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 12px 28px -14px rgba(44, 53, 64, 0.14);
+    }
+
+    html.dark .surface-card {
+      box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.72);
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .mobile-pill-circle {
+      background-color: #DCE7F0;
+      border: 1.5px solid #2C3540;
+      box-shadow: 0 4px 12px rgba(44, 53, 64, 0.12);
+      color: #2C3540;
+    }
+
+    html.dark .mobile-pill-circle {
+      background-color: rgba(33, 31, 29, 0.94);
+      border-color: #C9822B;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      color: #FFD21F;
+    }
+
+    .themed-stage {
+      background-color: var(--bg-stage);
+      background-image:
+        radial-gradient(circle at 80% 18%, rgba(255, 210, 31, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 20% 24%, rgba(220, 231, 240, 0.14) 0%, transparent 48%),
+        linear-gradient(180deg, #2C3540 0%, #232B34 65%, #1D242C 100%);
+      color: var(--stage-text);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    html.dark .themed-stage {
+      background-image:
+        radial-gradient(circle at 76% 20%, rgba(255, 210, 31, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 22% 20%, rgba(201, 130, 43, 0.22) 0%, transparent 48%),
+        linear-gradient(180deg, #171717 0%, #221B14 65%, #171717 100%);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-bg);
+      color: var(--primary-ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 9999px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 180ms var(--ease-smooth), transform 160ms var(--ease-smooth);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 9999px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 180ms var(--ease-smooth), transform 160ms var(--ease-smooth);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .ruled-paper-box {
+      background-color: var(--paper-surface);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        var(--paper-line) 30px
+      );
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 10px 24px -10px rgba(44, 53, 64, 0.14);
+    }
+
+    .circular-bowl {
+      width: 100%;
+      max-width: 350px;
+      aspect-ratio: 1 / 1;
+      border-radius: 9999px;
+      background-color: var(--bowl-inner);
+      border: 12px solid var(--bowl-rim);
+      box-shadow: inset 0 16px 28px rgba(44, 53, 64, 0.14), 0 18px 32px -12px rgba(44, 53, 64, 0.22);
+      position: relative;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .circular-bowl::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 9999px;
+      border: 1.5px dashed var(--border-strong);
+      pointer-events: none;
+    }
+
+    .tossed-chit {
+      position: absolute;
+      background-color: var(--paper-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 11px;
+      box-shadow: 0 6px 14px rgba(44, 53, 64, 0.14);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 160ms var(--ease-smooth), background-color 160ms var(--ease-smooth);
+    }
+
+    .tossed-chit:hover:not(:disabled) {
+      z-index: 30 !important;
+      background-color: var(--sun-yellow);
+      color: #2C3540;
+    }
+
+    .tossed-chit:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Non-Intrusive Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite"
+    class="fixed bottom-4 right-4 z-50 hidden surface-card rounded-2xl px-4 py-3 max-w-sm flex items-start gap-2.5">
+    <i id="toast-icon" class="ph ph-check-circle text-lg text-[var(--accent-text)] mt-0.5 shrink-0" aria-hidden="true"></i>
+    <p id="toast-text" class="text-xs sm:text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- =========================================================================
+       LANDING PAGE (DESKTOP: image_1b2115.png | MOBILE: image_4cd66b.png)
+       ========================================================================= -->
+  <div id="portal-landing" class="landing-backdrop">
+    <div class="landing-foreground flex flex-col justify-between">
+
+      <!-- TOP HEADER -->
+      <header class="w-full pt-4 px-4 md:px-8 bg-transparent relative z-20">
+        <div class="max-w-7xl mx-auto flex items-center justify-end gap-2.5 md:gap-3">
+
+          <!-- Desktop (>768px): Right-Aligned Navigation Pills -->
+          <nav aria-label="Primary Game Modes" class="hidden md:flex items-center justify-end gap-2.5">
+            <button type="button" onclick="portal.openMode('name-swapper')" class="btn-primary px-5 py-2.5 text-sm">
+              <i class="ph ph-gift text-base text-[var(--sun-yellow)]" aria-hidden="true"></i>
+              <span>Name Swapper</span>
+            </button>
+
+            <button type="button" onclick="portal.openMode('ramudu-seetha')" class="btn-secondary px-5 py-2.5 text-sm">
+              <i class="ph ph-crown text-base text-[var(--text-main)]" aria-hidden="true"></i>
+              <span>Ramudu Seetha</span>
+            </button>
+
+            <button type="button" onclick="portal.openMode('show-game')" class="btn-secondary px-5 py-2.5 text-sm">
+              <i class="ph ph-sparkle text-base text-[var(--text-main)]" aria-hidden="true"></i>
+              <span>Show</span>
+            </button>
+          </nav>
+
+          <!-- Desktop Icon-Only Circular Theme Toggle -->
+          <button type="button" onclick="portal.toggleTheme()" aria-label="Toggle Theme"
+            class="hidden md:inline-flex btn-secondary w-10 h-10 p-0 shrink-0">
+            <i class="theme-toggle-icon ph ph-moon text-base text-[var(--text-main)]" aria-hidden="true"></i>
+          </button>
+
+          <!-- Mobile (<=768px): Circular Icon-Only Theme Toggle & Three-Dots Menu -->
+          <div class="flex md:hidden items-center gap-2 relative">
+            <button type="button" onclick="portal.toggleTheme()" aria-label="Toggle Theme"
+              class="mobile-pill-circle w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+              <i class="theme-toggle-icon ph ph-moon text-lg" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" id="mobile-menu-trigger" onclick="portal.toggleMobileMenu(event)"
+              aria-label="Open Game Menu" aria-expanded="false"
+              class="mobile-pill-circle w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+              <i class="ph-bold ph-dots-three-vertical text-lg" aria-hidden="true"></i>
+            </button>
+
+            <!-- Mobile Navigation Dropdown -->
+            <div id="mobile-nav-dropdown" class="hidden absolute right-0 top-12 w-52 surface-card rounded-2xl p-1.5 z-40">
+              <button type="button" onclick="portal.openMode('name-swapper')"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 hover:bg-[var(--bg-subtle)] transition-colors">
+                <i class="ph ph-gift text-base text-[var(--accent-text)]" aria-hidden="true"></i>
+                <span>Name Swapper</span>
+              </button>
+              <button type="button" onclick="portal.openMode('ramudu-seetha')"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 hover:bg-[var(--bg-subtle)] transition-colors">
+                <i class="ph ph-crown text-base text-[var(--accent-text)]" aria-hidden="true"></i>
+                <span>Ramudu Seetha</span>
+              </button>
+              <button type="button" onclick="portal.openMode('show-game')"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 hover:bg-[var(--bg-subtle)] transition-colors">
+                <i class="ph ph-sparkle text-base text-[var(--accent-text)]" aria-hidden="true"></i>
+                <span>Show</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- HERO SECTION -->
+      <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-10 pt-3 pb-44 md:py-12 flex flex-col justify-start md:justify-center bg-transparent">
+        <div class="w-full max-w-md md:max-w-xl mx-auto md:mx-0 text-center md:text-left bg-transparent space-y-4 md:space-y-6">
+
+          <!-- Editorial Headline & Subcopy (Pure Text Color — Zero Background Behind Text) -->
+          <div class="space-y-3 md:space-y-4 bg-transparent">
+            <h1 class="font-editorial text-[32px] sm:text-[38px] md:text-5xl lg:text-[54px] font-bold leading-[1.12] md:leading-[1.06] tracking-tight text-[var(--text-main)]">
+              Childhood games, <span class="italic hero-accent-text">folded in paper</span> &amp; passed around the circle.
+            </h1>
+
+            <p class="text-[12.5px] sm:text-sm md:text-base text-[var(--text-muted)] leading-relaxed max-w-sm md:max-w-lg mx-auto md:mx-0">
+              Remember verandas and school benches—tearing ruled pages into chits, whispering secrets, tossing them into the center bowl, and unfolding destiny one slip at a time? Gather your team, family, or friends and play again.
+            </p>
+          </div>
+
+          <!-- Three Quick-Launch Cards -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-1 md:pt-2">
+            <!-- Name Swapper Card -->
+            <button type="button" onclick="portal.openMode('name-swapper')"
+              class="rounded-xl md:rounded-2xl p-2.5 sm:p-3.5 md:p-4 text-left bg-[var(--bg-subtle)]/90 border border-[var(--border-color)] hover:border-[var(--border-strong)] transition-colors group">
+              <div class="flex items-center justify-between mb-1.5 md:mb-2">
+                <span class="w-6 h-6 md:w-8 md:h-8 rounded-lg bg-[var(--sun-yellow)] text-[#2C3540] border border-[#2C3540]/25 flex items-center justify-center">
+                  <i class="ph-bold ph-gift text-sm md:text-base" aria-hidden="true"></i>
+                </span>
+                <i class="hidden md:inline ph ph-arrow-up-right text-xs text-[var(--text-muted)] group-hover:text-[var(--text-main)]" aria-hidden="true"></i>
+              </div>
+              <p class="font-editorial text-[11px] sm:text-xs md:text-lg font-bold leading-tight text-[var(--text-main)]">
+                Name Swapper
+              </p>
+              <p class="text-[9.5px] sm:text-[10.5px] md:text-[11px] text-[var(--text-muted)] leading-snug mt-0.5">
+                1-to-1 gift exchange
+              </p>
+            </button>
+
+            <!-- Ramudu Seetha Card -->
+            <button type="button" onclick="portal.openMode('ramudu-seetha')"
+              class="rounded-xl md:rounded-2xl p-2.5 sm:p-3.5 md:p-4 text-left bg-[var(--bg-subtle)]/90 border border-[var(--border-color)] hover:border-[var(--border-strong)] transition-colors group">
+              <div class="flex items-center justify-between mb-1.5 md:mb-2">
+                <span class="w-6 h-6 md:w-8 md:h-8 rounded-lg bg-[var(--sun-yellow)] text-[#2C3540] border border-[#2C3540]/25 flex items-center justify-center">
+                  <i class="ph-bold ph-crown text-sm md:text-base" aria-hidden="true"></i>
+                </span>
+                <i class="hidden md:inline ph ph-arrow-up-right text-xs text-[var(--text-muted)] group-hover:text-[var(--text-main)]" aria-hidden="true"></i>
+              </div>
+              <p class="font-editorial text-[11px] sm:text-xs md:text-lg font-bold leading-tight text-[var(--text-main)]">
+                Ramudu Seetha
+              </p>
+              <p class="text-[9.5px] sm:text-[10.5px] md:text-[11px] text-[var(--text-muted)] leading-snug mt-0.5">
+                Royal character hunt
+              </p>
+            </button>
+
+            <!-- Show Game Card (Matching Sun Yellow & Storm Gray Colored Icon Badge) -->
+            <button type="button" onclick="portal.openMode('show-game')"
+              class="rounded-xl md:rounded-2xl p-2.5 sm:p-3.5 md:p-4 text-left bg-[var(--bg-subtle)]/90 border border-[var(--border-color)] hover:border-[var(--border-strong)] transition-colors group">
+              <div class="flex items-center justify-between mb-1.5 md:mb-2">
+                <span class="w-6 h-6 md:w-8 md:h-8 rounded-lg bg-[var(--sun-yellow)] text-[#2C3540] border border-[#2C3540]/25 flex items-center justify-center">
+                  <i class="ph-bold ph-sparkle text-sm md:text-base" aria-hidden="true"></i>
+                </span>
+                <i class="hidden md:inline ph ph-arrow-up-right text-xs text-[var(--text-muted)] group-hover:text-[var(--text-main)]" aria-hidden="true"></i>
+              </div>
+              <p class="font-editorial text-[11px] sm:text-xs md:text-lg font-bold leading-tight text-[var(--text-main)]">
+                Show Game
+              </p>
+              <p class="text-[9.5px] sm:text-[10.5px] md:text-[11px] text-[var(--text-muted)] leading-snug mt-0.5">
+                Tossed mystery chits
+              </p>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Desktop Bottom Prompt -->
+      <footer class="hidden md:block w-full py-4 px-4 text-center bg-transparent">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 text-sm font-semibold text-[var(--text-main)]">
+          <i class="ph ph-hand-tap text-base text-[var(--text-main)]" aria-hidden="true"></i>
+          <span>Tap on the required game above to begin</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODE 1: NAME SWAPPER (STRICT HOST-ONLY MANAGEMENT)
+       ========================================================================= -->
+  <div id="portal-name-swapper" class="hidden min-h-screen flex flex-col">
+
+    <!-- Unified Sub-Screen Header -->
+    <header class="w-full border-b border-[var(--border-color)] bg-[var(--bg-card)]/95 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 grid grid-cols-3 items-center">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="portal.goHome()" aria-label="Home" title="Home"
+            class="btn-secondary w-9 h-9 p-0 shrink-0">
+            <i class="ph ph-house text-base" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="nameSwapper.goBack()" class="btn-secondary px-3 py-1.5 text-xs">
+            <i class="ph ph-arrow-left text-sm" aria-hidden="true"></i>
+            <span>Back</span>
+          </button>
+        </div>
+
+        <h1 class="font-editorial text-xl sm:text-3xl font-bold tracking-tight text-center text-[var(--text-main)]">
+          Name <span class="italic hero-accent-text">Swapper</span>
+        </h1>
+
+        <div class="flex items-center justify-end">
+          <button type="button" onclick="portal.toggleTheme()" aria-label="Toggle Theme"
+            class="btn-secondary w-9 h-9 p-0 shrink-0">
+            <i class="theme-toggle-icon ph ph-moon text-base text-[var(--text-main)]" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl mx-auto w-full px-4 py-6 sm:py-8 flex flex-col justify-center">
+
+      <!-- VIEW 1: Sign-In -->
+      <section id="ns-view-1" class="max-w-4xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-5 themed-stage rounded-3xl p-6 sm:p-8 text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--stage-highlight)]" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+              <path d="M12 8v13"></path>
+              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+            </svg>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--stage-text)]">
+            Secret Gift <span class="italic text-[var(--stage-highlight)]">Exchange</span>
+          </h2>
+          <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
+            Create a room as Event Host with a custom Room Code &amp; 4-digit Entry PIN, or join an existing room using your Room Code and PIN.
+          </p>
+        </div>
+
+        <div class="md:col-span-7 surface-card rounded-3xl p-6 sm:p-8">
+          <h2 class="font-editorial text-3xl font-bold text-center mb-1">Name Swapper</h2>
+          <p class="text-xs text-[var(--text-muted)] text-center mb-5">
+            Enter your name and choose your role to continue.
+          </p>
+
+          <form onsubmit="nameSwapper.handleLogin(event)" class="space-y-4">
+            <div>
+              <label for="ns-login-name" class="block text-xs font-semibold mb-1.5">Your Name</label>
+              <input id="ns-login-name" type="text" required maxlength="30" placeholder="e.g. Murali Chowdary"
+                class="w-full surface-subtle rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                Select Role
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="nsRole" value="ADMIN" checked class="peer sr-only" />
+                  <div class="surface-subtle rounded-2xl p-3.5 peer-checked:border-[var(--border-strong)] peer-checked:bg-[var(--bg-card)] transition-colors">
+                    <div class="flex items-center gap-2 mb-1">
+                      <i class="ph ph-crown text-base text-[var(--accent-text)]" aria-hidden="true"></i>
+                      <span class="text-sm font-bold">Event Host</span>
+                    </div>
+                    <p class="text-[11px] text-[var(--text-muted)] leading-snug">
+                      Create room, drop chits &amp; manage pairings
+                    </p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="nsRole" value="PARTICIPANT" class="peer sr-only" />
+                  <div class="surface-subtle rounded-2xl p-3.5 peer-checked:border-[var(--border-strong)] peer-checked:bg-[var(--bg-card)] transition-colors">
+                    <div class="flex items-center gap-2 mb-1">
+                      <i class="ph ph-user text-base text-[var(--accent-text)]" aria-hidden="true"></i>
+                      <span class="text-sm font-bold">Participant</span>
+                    </div>
+                    <p class="text-[11px] text-[var(--text-muted)] leading-snug">
+                      Join via Room Code &amp; 4-digit PIN
+                    </p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="submit" class="btn-primary flex-1 py-3 px-5 text-sm">
+                <span>Continue</span>
+                <i class="ph ph-arrow-right text-base" aria-hidden="true"></i>
+              </button>
+
+              <button type="button" onclick="nameSwapper.launchQuickDemo()" class="btn-secondary py-3 px-5 text-sm">
+                <i class="ph ph-play-circle text-base text-[var(--accent-text)]" aria-hidden="true"></i>
+                <span>Quick Demo</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Lobby Hub -->
+      <section id="ns-view-2" class="hidden max-w-2xl mx-auto w-full surface-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-[var(--border-color)]">
+          <div>
+            <span class="text-xs text-[var(--text-muted)]">Name Swapper Lobby</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold">
+              Welcome, <span id="ns-hub-name" class="hero-accent-text">Host</span>
+            </h2>
+          </div>
+          <button type="button" onclick="nameSwapper.goToView(1)" class="btn-secondary px-3.5 py-1.5 text-xs">
+            Switch User
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="surface-subtle rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-2xl surface-card flex items-center justify-center text-[var(--accent-text)] mb-3">
+                <i class="ph ph-plus-circle text-xl" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-editorial text-xl font-bold mb-1">Create Name Swapper Event</h3>
+              <p class="text-xs text-[var(--text-muted)] mb-5 leading-relaxed">
+                Set your event title, gift budget, editable Room Code, and 4-digit Entry PIN. Only the host can add members.
+              </p>
+            </div>
+            <button type="button" onclick="nameSwapper.goToView(3)" class="btn-primary w-full py-2.5 text-xs">
+              <span>Create Event</span>
+              <i class="ph ph-arrow-right text-sm" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="surface-subtle rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-2xl surface-card flex items-center justify-center text-[var(--accent-text)] mb-3">
+                <i class="ph ph-key text-xl" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-editorial text-xl font-bold mb-1">Join Room</h3>
+              <p class="text-xs text-[var(--text-muted)] mb-3 leading-relaxed">
+                Enter the Room Code and 4-digit PIN shared by your Event Host.
+              </p>
+
+              <div class="grid grid-cols-5 gap-2 mb-3">
+                <div class="col-span-3">
+                  <label for="ns-join-code" class="block text-[10px] font-semibold mb-1">Room Code</label>
+                  <input id="ns-join-code" type="text" maxlength="10" placeholder="SWAP26"
+                    class="w-full surface-card rounded-xl px-2.5 py-2 font-mono text-xs font-semibold uppercase focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+                </div>
+                <div class="col-span-2">
+                  <label for="ns-join-pin" class="block text-[10px] font-semibold mb-1">4-Digit PIN</label>
+                  <input id="ns-join-pin" type="text" maxlength="4" placeholder="4821"
+                    class="w-full surface-card rounded-xl px-2.5 py-2 font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="nameSwapper.handleJoinRoom()" class="btn-secondary w-full py-2.5 text-xs">
+              <i class="ph ph-sign-in text-sm" aria-hidden="true"></i>
+              <span>Join Room</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Create Name Swapper Event -->
+      <section id="ns-view-3" class="hidden max-w-lg mx-auto w-full surface-card rounded-3xl p-6 sm:p-8">
+        <h2 class="font-editorial text-3xl font-bold mb-1">Create Name Swapper Event</h2>
+        <p class="text-xs text-[var(--text-muted)] mb-5">
+          Edit both the Room Code and 4-digit Entry PIN directly or click Randomize.
+        </p>
+
+        <form onsubmit="nameSwapper.handleCreateEvent(event)" class="space-y-4">
+          <div>
+            <label for="ns-event-title" class="block text-xs font-semibold mb-1.5">Event Title</label>
+            <input id="ns-event-title" type="text" required value="Festive Gift Exchange"
+              class="w-full surface-subtle rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="ns-event-budget" class="block text-xs font-semibold mb-1.5">Gift Budget</label>
+              <input id="ns-event-budget" type="text" required value="₹1,000 / $25"
+                class="w-full surface-subtle rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+            </div>
+            <div>
+              <label for="ns-event-date" class="block text-xs font-semibold mb-1.5">Exchange Date</label>
+              <input id="ns-event-date" type="date" required
+                class="w-full surface-subtle rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+            </div>
+          </div>
+
+          <div class="surface-subtle rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Room Code &amp; Entry PIN</span>
+              <button type="button" onclick="nameSwapper.regenerateCredentials()" class="btn-secondary px-3 py-1 text-xs">
+                <i class="ph ph-arrows-clockwise text-sm" aria-hidden="true"></i>
+                <span>Randomize</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="ns-gen-code" class="block text-[10px] font-semibold text-[var(--text-muted)] mb-1">ROOM CODE</label>
+                <input id="ns-gen-code" type="text" required minlength="4" maxlength="10" value="SWAP26"
+                  oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '')"
+                  class="w-full surface-card rounded-xl px-3 py-2 font-mono text-sm font-bold uppercase text-[var(--text-main)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+              </div>
+              <div>
+                <label for="ns-gen-pin" class="block text-[10px] font-semibold text-[var(--text-muted)] mb-1">4-DIGIT ENTRY PIN</label>
+                <input id="ns-gen-pin" type="text" required minlength="4" maxlength="4" pattern="\d{4}" value="4821"
+                  oninput="this.value = this.value.replace(/\D/g, '').slice(0, 4)"
+                  class="w-full surface-card rounded-xl px-3 py-2 font-mono text-sm font-bold text-[var(--accent-text)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-3 text-sm">
+            <span>Create &amp; Open Chits Bowl</span>
+            <i class="ph ph-arrow-right text-base" aria-hidden="true"></i>
+          </button>
+        </form>
+      </section>
+
+      <!-- VIEW 4: Direct Ruled Paper Slip & Chits Bowl -->
+      <section id="ns-view-4" class="hidden w-full space-y-5">
+        <div class="surface-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="ns-bowl-title" class="font-editorial text-xl sm:text-2xl font-bold">Festive Gift Exchange</h2>
+              <span id="ns-bowl-creds" class="surface-subtle px-3 py-0.5 rounded-full font-mono text-xs font-semibold">
+                SWAP26 • PIN 4821
+              </span>
+            </div>
+            <p id="ns-bowl-meta" class="text-xs text-[var(--text-muted)] mt-0.5">
+              Budget: ₹1,000 • Host: Murali Chowdary
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="ns-device-box" class="hidden items-center gap-2 surface-subtle rounded-full px-3.5 py-1.5">
+              <i class="ph ph-device-mobile text-sm text-[var(--accent-text)]" aria-hidden="true"></i>
+              <select id="ns-device-select" onchange="nameSwapper.switchDevice(this.value)"
+                class="bg-transparent text-xs font-semibold text-[var(--text-main)] focus:outline-none cursor-pointer">
+              </select>
+            </div>
+
+            <button type="button" id="ns-lock-btn" onclick="nameSwapper.toggleRoomLock()" class="hidden btn-secondary px-3.5 py-2 text-xs">
+              <i id="ns-lock-icon" class="ph ph-lock-open text-sm" aria-hidden="true"></i>
+              <span id="ns-lock-label">Lock Room</span>
+            </button>
+
+            <button type="button" id="ns-scroll-btn" onclick="nameSwapper.openAdminScroll()" class="hidden btn-primary px-4 py-2 text-xs">
+              <i class="ph ph-scroll text-sm" aria-hidden="true"></i>
+              <span>Host Scroll</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-5">
+
+            <!-- Host-Only Ruled Paper Slip -->
+            <div id="ns-writer-card" class="surface-card rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-main)]">Write on Paper Slip</span>
+                <span class="text-[11px] font-semibold text-[var(--accent-text)]">Host Only</span>
+              </div>
+
+              <div class="ruled-paper-box rounded-2xl p-6 mb-4 flex items-center justify-center min-h-[124px]">
+                <input id="ns-slip-input" type="text" maxlength="28"
+                  placeholder="Write name here..."
+                  aria-label="Write participant name on ruled paper slip"
+                  class="w-full bg-transparent text-center font-editorial italic text-2xl sm:text-3xl font-bold text-[var(--text-main)] placeholder:text-[var(--text-muted)]/60 focus:outline-none" />
+              </div>
+
+              <button type="button" onclick="nameSwapper.dropChit()" class="btn-primary w-full py-3 text-xs sm:text-sm">
+                <i class="ph ph-arrow-bend-right-down text-base" aria-hidden="true"></i>
+                <span>Drop Chit</span>
+              </button>
+            </div>
+
+            <!-- Participant Notice -->
+            <div id="ns-participant-card" class="hidden surface-card rounded-3xl p-5 space-y-3">
+              <div class="flex items-start gap-3">
+                <i class="ph ph-shield-check text-xl text-[var(--accent-text)] mt-0.5" aria-hidden="true"></i>
+                <div>
+                  <h3 class="text-sm font-bold">Participant View</h3>
+                  <p class="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+                    Only the Event Host can add participants. Tap on one folded chit in the Chits Bowl to reveal your secret gift recipient.
+                  </p>
+                </div>
+              </div>
+
+              <div id="ns-my-match-box" class="hidden surface-subtle rounded-2xl p-3.5">
+                <span class="block text-[11px] text-[var(--text-muted)]">Your Secret Recipient:</span>
+                <div class="flex items-center justify-between mt-1">
+                  <span id="ns-my-match-name" class="font-editorial text-xl font-bold hero-accent-text">---</span>
+                  <button type="button" onclick="nameSwapper.reopenMyChit()" class="btn-secondary px-3 py-1 text-xs">
+                    Open Chit
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Host Match Card -->
+            <div id="ns-host-match-card" class="hidden surface-card rounded-3xl p-4">
+              <span class="block text-[11px] text-[var(--text-muted)]">Your Secret Recipient:</span>
+              <div class="flex items-center justify-between mt-1">
+                <span id="ns-host-match-name" class="font-editorial text-xl font-bold hero-accent-text">---</span>
+                <button type="button" onclick="nameSwapper.reopenMyChit()" class="btn-secondary px-3 py-1 text-xs">
+                  Open Chit
+                </button>
+              </div>
+            </div>
+
+            <!-- Members Roster -->
+            <div class="surface-card rounded-3xl p-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">
+                Members in Bowl (<span id="ns-member-count">0</span>)
+              </h3>
+              <div id="ns-roster-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="surface-card rounded-3xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[var(--border-color)]">
+                <div>
+                  <h3 class="font-editorial text-2xl font-bold">Chits Bowl</h3>
+                  <p class="text-xs text-[var(--text-muted)]">Tap on one folded chit</p>
+                </div>
+                <button type="button" id="ns-shuffle-btn" onclick="nameSwapper.shuffleBowl()" class="btn-secondary px-3.5 py-2 text-xs">
+                  <i class="ph ph-shuffle text-sm text-[var(--accent-text)]" aria-hidden="true"></i>
+                  <span>Shuffle Bowl</span>
+                </button>
+              </div>
+
+              <div id="ns-circular-bowl" class="circular-bowl flex items-center justify-center"></div>
+
+              <p class="text-center text-xs font-semibold text-[var(--text-muted)] mt-4">
+                Tap on one folded chit
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       MODE 2: RAMUDU SEETHA GAME
+       ========================================================================= -->
+  <div id="portal-ramudu-seetha" class="hidden min-h-screen flex flex-col">
+
+    <!-- Unified Sub-Screen Header -->
+    <header class="w-full border-b border-[var(--border-color)] bg-[var(--bg-card)]/95 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 grid grid-cols-3 items-center">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="portal.goHome()" title="Home" aria-label="Home" class="btn-secondary w-9 h-9 p-0 shrink-0">
+            <i class="ph ph-house text-base" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="ramuduGame.goBack()" class="btn-secondary px-2.5 sm:px-3 py-1.5 text-xs">
+            <i class="ph ph-arrow-left text-sm" aria-hidden="true"></i>
+            <span>Back</span>
+          </button>
+        </div>
+
+        <div class="text-center">
+          <h1 class="font-editorial text-lg sm:text-2xl font-bold tracking-tight">
+            Ramudu <span class="italic hero-accent-text">Seetha</span>
+          </h1>
+          <p class="text-[10px] sm:text-[11px] text-[var(--text-muted)]">Royal Character Chit Hunt</p>
+        </div>
+
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2">
+          <button type="button" onclick="ramuduGame.openKalyanamModal(false)" title="Ramula Vari Kalyanam"
+            class="btn-secondary px-2.5 py-1.5 text-xs">
+            <i class="ph ph-sparkle text-sm text-[var(--accent-text)]" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Kalyanam</span>
+          </button>
+          <button type="button" onclick="portal.toggleTheme()" aria-label="Toggle Theme" class="btn-secondary w-9 h-9 p-0 shrink-0">
+            <i class="theme-toggle-icon ph ph-moon text-base text-[var(--text-main)]" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-6 sm:py-8 space-y-6">
+
+      <!-- STAGE A: Setup & Attending Players -->
+      <section id="rs-stage-lobby" class="max-w-4xl mx-auto w-full space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="surface-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--accent-text)]">Host Room</span>
+              <span class="surface-subtle px-3 py-1 rounded-full font-mono text-xs font-bold">SITA26</span>
+            </div>
+            <h2 class="font-editorial text-2xl font-bold">Start Ramudu Seetha</h2>
+            <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+              Create a room for your group. Role chits auto-scale with Rama, Seetha, Lakshmana, Hanuman, Ravana, Bharatha, Shatrughna, and Vibhishana.
+            </p>
+
+            <form onsubmit="ramuduGame.handleCreateOrJoin(event, 'CREATE')" class="space-y-3">
+              <div>
+                <label for="rs-host-name" class="block text-xs font-semibold mb-1">Host Name</label>
+                <input id="rs-host-name" type="text" required maxlength="24" placeholder="e.g. Murali"
+                  class="w-full surface-subtle rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+              </div>
+              <button type="submit" class="btn-primary w-full py-2.5 text-xs sm:text-sm">
+                <i class="ph ph-crown text-base" aria-hidden="true"></i>
+                <span>Create Room</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="surface-card rounded-3xl p-6 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-main)]">Join Room</span>
+            <h2 class="font-editorial text-2xl font-bold">Enter Game Code</h2>
+            <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+              Enter your name and the Room Code to join attending players in the round.
+            </p>
+
+            <form onsubmit="ramuduGame.handleCreateOrJoin(event, 'JOIN')" class="space-y-3">
+              <div class="grid grid-cols-5 gap-2">
+                <div class="col-span-3">
+                  <label for="rs-join-name" class="block text-xs font-semibold mb-1">Your Name</label>
+                  <input id="rs-join-name" type="text" required maxlength="24" placeholder="e.g. Krishna"
+                    class="w-full surface-subtle rounded-2xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+                </div>
+                <div class="col-span-2">
+                  <label for="rs-join-code-input" class="block text-xs font-semibold mb-1">Room Code</label>
+                  <input id="rs-join-code-input" type="text" required maxlength="8" value="SITA26"
+                    class="w-full surface-subtle rounded-2xl px-3 py-2.5 font-mono text-sm font-bold uppercase focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]" />
+                </div>
+              </div>
+              <button type="submit" class="btn-secondary w-full py-2.5 text-xs sm:text-sm">
+                <i class="ph ph-sign-in text-base text-[var(--accent-text)]" aria-hidden="true"></i>
+                <span>Join Room</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[var(--border-color)]">
+            <div>
+              <h3 class="font-editorial text-xl font-bold">
+                Attending Players (<span id="rs-lobby-count">0</span>)
+              </h3>
+              <p class="text-xs text-[var(--text-muted)]">Minimum 3 players required.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="ramuduGame.loadDemoFivePlayers()" class="btn-secondary px-3.5 py-2 text-xs">
+                <i class="ph ph-users-three text-sm text-[var(--accent-text)]" aria-hidden="true"></i>
+                <span>Load 5 Demo Players</span>
+              </button>
+              <button type="button" id="rs-start-match-btn" onclick="ramuduGame.startRoundOne()" disabled
+                class="btn-primary px-4 py-2 text-xs">
+                <span>Start Round 1</span>
+                <i class="ph ph-arrow-right text-sm" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                Players in <span id="rs-room-label" class="font-mono">SITA26</span>
+              </span>
+              <div id="rs-lobby-players" class="space-y-2"></div>
+            </div>
+
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                Auto-Scaling Character Chits
+              </span>
+              <div id="rs-character-preview" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE B: Active Arena & Multi-Round Column Scoreboard -->
+      <section id="rs-stage-arena" class="hidden space-y-6">
+        <div class="surface-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="rs-round-badge" class="bg-[var(--primary-bg)] text-[var(--primary-ink)] px-3 py-0.5 rounded-full font-mono text-xs font-semibold">
+                Round 1
+              </span>
+              <h2 id="rs-phase-heading" class="font-editorial text-xl sm:text-2xl font-bold">
+                Pick Your Character Chit
+              </h2>
+            </div>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">
+              Rama is revealed publicly after drawing; other roles stay secret until Rama guesses Seetha.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="rs-player-switch-box" class="hidden items-center gap-1.5 surface-subtle rounded-full px-3 py-1.5">
+              <i class="ph ph-user-circle text-sm text-[var(--accent-text)]" aria-hidden="true"></i>
+              <select id="rs-active-player-select" onchange="ramuduGame.switchActivePlayer(this.value)"
+                class="bg-transparent text-xs font-semibold text-[var(--text-main)] focus:outline-none cursor-pointer">
+              </select>
+            </div>
+
+            <button type="button" onclick="ramuduGame.shuffleChits()" class="btn-secondary px-3.5 py-2 text-xs">
+              <i class="ph ph-shuffle text-sm text-[var(--accent-text)]" aria-hidden="true"></i>
+              <span>Shuffle</span>
+            </button>
+
+            <button type="button" onclick="ramuduGame.autoPickRemaining()" class="btn-secondary px-3.5 py-2 text-xs">
+              <i class="ph ph-magic-wand text-sm" aria-hidden="true"></i>
+              <span>Auto-Pick</span>
+            </button>
+
+            <button type="button" onclick="ramuduGame.endGameForEveryone()" class="btn-primary px-4 py-2 text-xs">
+              <i class="ph ph-trophy text-sm" aria-hidden="true"></i>
+              <span>End Game</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="rs-ramudu-announcement" class="hidden themed-stage rounded-3xl p-4 sm:p-5 flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-white/10 text-[var(--stage-highlight)] flex items-center justify-center shrink-0">
+              <i class="ph ph-crown text-xl" aria-hidden="true"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-[var(--stage-highlight)]">Revealed Role</span>
+              <p class="text-sm sm:text-base font-bold text-[var(--stage-text)]">
+                <span id="rs-revealed-ramudu-name" class="font-editorial text-[var(--stage-highlight)] underline">Player</span> drew <span class="font-editorial">RAMA</span>!
+              </p>
+            </div>
+          </div>
+          <span class="text-xs opacity-85">Select who holds Seetha below.</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-6 surface-card rounded-3xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-editorial text-xl font-bold">Character Chits Bowl</h3>
+              <span id="rs-unpicked-counter" class="font-mono text-xs font-semibold text-[var(--text-muted)]">5 remaining</span>
+            </div>
+            <div id="rs-circular-bowl" class="circular-bowl"></div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-5">
+            <div class="surface-card rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider">
+                  Private Chit (<span id="rs-viewing-player-label">Player</span>)
+                </span>
+                <span class="text-[11px] text-[var(--text-muted)]">Private View</span>
+              </div>
+
+              <div id="rs-private-chit-box" class="ruled-paper-box rounded-2xl p-5 text-center min-h-[150px] flex flex-col items-center justify-center">
+                <p class="text-xs text-[var(--text-muted)]">Tap a folded chit in the bowl to draw your role.</p>
+              </div>
+            </div>
+
+            <div id="rs-guess-panel" class="hidden surface-card rounded-3xl p-5 space-y-3 border-[var(--border-strong)]">
+              <h3 class="font-editorial text-xl font-bold">Rama’s Guess: Who is Seetha?</h3>
+              <p id="rs-guess-instruction" class="text-xs text-[var(--text-muted)]"></p>
+              <div id="rs-guess-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Round Column Scoreboard -->
+        <div class="surface-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[var(--border-color)]">
+            <div>
+              <h3 class="font-editorial text-2xl font-bold">Multi-Round Scoreboard</h3>
+              <p class="text-xs text-[var(--text-muted)]">Points recorded vertically under each player’s column per round.</p>
+            </div>
+            <span id="rs-rounds-played-badge" class="surface-subtle px-3 py-1 rounded-full font-mono text-xs font-semibold">
+              0 Rounds Completed
+            </span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-[var(--border-color)]">
+            <table class="w-full text-center border-collapse text-xs sm:text-sm min-w-[420px]">
+              <thead id="rs-scoreboard-thead" class="surface-subtle border-b border-[var(--border-color)] font-editorial"></thead>
+              <tbody id="rs-scoreboard-tbody" class="divide-y divide-[var(--border-color)] font-mono font-semibold"></tbody>
+              <tfoot id="rs-scoreboard-tfoot" class="surface-subtle border-t-2 border-[var(--border-strong)] font-mono font-bold"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       MODE 3: SHOW GAME (MYSTERY CHITS BOWL & PROMPT DECK)
+       ========================================================================= -->
+  <div id="portal-show-game" class="hidden min-h-screen flex flex-col">
+
+    <!-- Unified Sub-Screen Header -->
+    <header class="w-full border-b border-[var(--border-color)] bg-[var(--bg-card)]/95 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 grid grid-cols-3 items-center">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="portal.goHome()" aria-label="Home" title="Home" class="btn-secondary w-9 h-9 p-0 shrink-0">
+            <i class="ph ph-house text-base" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="portal.goHome()" class="btn-secondary px-3 py-1.5 text-xs">
+            <i class="ph ph-arrow-left text-sm" aria-hidden="true"></i>
+            <span>Back</span>
+          </button>
+        </div>
+
+        <h1 class="font-editorial text-xl sm:text-3xl font-bold text-center">
+          Show <span class="italic hero-accent-text">Game</span>
+        </h1>
+
+        <div class="flex items-center justify-end">
+          <button type="button" onclick="portal.toggleTheme()" aria-label="Toggle Theme" class="btn-secondary w-9 h-9 p-0 shrink-0">
+            <i class="theme-toggle-icon ph ph-moon text-base text-[var(--text-main)]" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl mx-auto w-full px-4 py-6 sm:py-8 space-y-6">
+      <div class="themed-stage rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span id="show-round-label" class="font-mono text-xs uppercase tracking-wider text-[var(--stage-highlight)]">
+              Show Round 1
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[var(--stage-text)]">
+              Tossed Mystery <span class="italic text-[var(--stage-highlight)]">Chits</span>
+            </h2>
+          </div>
+
+          <button type="button" onclick="showGame.newRoundChits()" class="btn-primary px-5 py-2.5 text-xs sm:text-sm">
+            <i class="ph ph-arrows-clockwise text-base" aria-hidden="true"></i>
+            <span>Shuffle &amp; Deal</span>
+          </button>
+        </div>
+
+        <!-- Prompt Deck & Custom Prompt Addition -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 rounded-2xl bg-black/25 border border-[var(--border-strong)] p-4">
+          <div class="md:col-span-5 flex items-center gap-2">
+            <label for="show-deck-select" class="text-xs font-semibold text-[var(--stage-highlight)] shrink-0">Prompt Deck:</label>
+            <select id="show-deck-select" onchange="showGame.switchDeck(this.value)"
+              class="w-full rounded-xl bg-[var(--bg-card)] text-[var(--text-main)] px-3 py-2 text-xs font-bold focus:outline-none">
+              <option value="PARTY">Party Icebreakers</option>
+              <option value="CINEMA">Cinema &amp; Acting</option>
+              <option value="RAPID">Rapid Fire</option>
+            </select>
+          </div>
+
+          <form onsubmit="showGame.addCustomPrompt(event)" class="md:col-span-7 flex items-center gap-2">
+            <input id="show-custom-prompt" type="text" maxlength="70" placeholder="Add a custom chit prompt to the bowl..."
+              class="w-full rounded-xl bg-[var(--bg-card)] text-[var(--text-main)] px-3 py-2 text-xs focus:outline-none" />
+            <button type="submit" class="btn-primary px-4 py-2 text-xs shrink-0">
+              <i class="ph ph-plus text-sm" aria-hidden="true"></i>
+              <span>Add</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Active Contestant & Points Bar -->
+        <div class="rounded-2xl bg-black/25 border border-[var(--border-strong)] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <label for="show-contestant-select" class="text-xs font-semibold text-[var(--stage-highlight)]">Active Player:</label>
+            <select id="show-contestant-select" onchange="showGame.setActiveContestant(this.value)"
+              class="rounded-xl bg-[var(--bg-card)] text-[var(--text-main)] px-3 py-1.5 text-xs font-bold focus:outline-none">
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="showGame.awardPoints(100)" class="btn-secondary px-3.5 py-1.5 text-xs">
+              +100 pts
+            </button>
+            <button type="button" onclick="showGame.awardPoints(250)" class="btn-primary px-3.5 py-1.5 text-xs">
+              +250 pts
+            </button>
+          </div>
+        </div>
+
+        <!-- Folded Chits Grid -->
+        <div id="show-chits-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+        <!-- Dramatic Unfolded Card Reveal -->
+        <div id="show-active-prompt" class="hidden ruled-paper-box rounded-2xl p-6 text-[var(--text-main)] text-center">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[var(--accent-text)]">Unfolded Mystery Chit</span>
+          <h3 id="show-prompt-title" class="font-editorial text-2xl sm:text-3xl font-bold mt-1">---</h3>
+          <p id="show-prompt-detail" class="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5 max-w-xl mx-auto">---</p>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-3xl p-5 sm:p-6">
+        <h3 class="font-editorial text-2xl font-bold mb-4">Show Standings</h3>
+        <div id="show-scoreboard-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: RAMULA VARI KALYANAM CEREMONIAL ANNOUNCEMENT POP-UP
+       ========================================================================= -->
+  <div id="kalyanam-modal" role="dialog" aria-modal="true" aria-labelledby="kalyanam-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="surface-card max-w-md w-full rounded-3xl p-6 sm:p-8 text-center border-2 border-[var(--border-strong)]">
+      <span class="inline-block font-editorial text-[11px] uppercase tracking-[0.18em] text-[var(--accent-text)] font-bold mb-1">
+        || Sri Sita Rama Kalyanam ||
+      </span>
+
+      <h2 id="kalyanam-title" class="font-editorial text-3xl sm:text-4xl font-bold text-[var(--text-main)] mb-3">
+        Ramula Vari Kalyanam
+      </h2>
+
+      <div class="w-full max-w-xs mx-auto rounded-2xl themed-stage p-5 mb-4">
+        <i class="ph ph-flower-lotus text-4xl text-[var(--stage-highlight)] mb-2 block" aria-hidden="true"></i>
+        <p class="font-editorial text-base font-bold text-[var(--stage-text)]">Sri Sita Rama</p>
+        <p id="kalyanam-pair-banner" class="text-xs opacity-90 mt-1">Auspicious Gathering &amp; Royal Chit Round</p>
+      </div>
+
+      <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-5">
+        May the auspicious grace of Sri Sita Rama bless your gathering with joy, warmth, and celebratory spirit.
+      </p>
+
+      <button type="button" onclick="ramuduGame.closeKalyanamModal()" class="btn-primary w-full py-3 text-sm">
+        <span>Continue</span>
+        <i class="ph ph-arrow-right text-base" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: NAME SWAPPER SECRET RECIPIENT REVEAL
+       ========================================================================= -->
+  <div id="ns-reveal-modal" role="dialog" aria-modal="true" aria-labelledby="ns-reveal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="ruled-paper-box max-w-sm w-full rounded-3xl p-6 sm:p-8 text-center">
+      <div class="flex items-center justify-between text-xs text-[var(--text-muted)] pb-3 mb-5 border-b border-[var(--border-color)]">
+        <span class="font-semibold">Secret Chit</span>
+        <span id="ns-reveal-code" class="font-mono">SWAP26</span>
+      </div>
+      <p id="ns-reveal-title" class="text-xs uppercase tracking-wider text-[var(--text-muted)] mb-2">
+        Your Secret Gift Match
+      </p>
+      <div class="surface-subtle rounded-2xl py-5 px-4 my-4">
+        <p id="ns-reveal-recipient" class="font-editorial italic text-3xl sm:text-4xl font-bold hero-accent-text break-words">---</p>
+      </div>
+      <p class="text-xs text-[var(--text-muted)] mb-6">
+        Keep this recipient secret until gift exchange day.
+      </p>
+      <button type="button" onclick="nameSwapper.closeRevealModal()" class="btn-primary w-full py-2.5 text-xs sm:text-sm">
+        Fold &amp; Close
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: NAME SWAPPER HOST SCROLL
+       ========================================================================= -->
+  <div id="ns-scroll-modal" role="dialog" aria-modal="true" aria-labelledby="ns-scroll-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="surface-card max-w-xl w-full rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-[var(--border-color)]">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-[var(--accent-text)] font-bold block">Host Ledger</span>
+          <h3 id="ns-scroll-title" class="font-editorial text-2xl font-bold">Admin Pairing Scroll</h3>
+        </div>
+        <button type="button" onclick="nameSwapper.closeAdminScroll()" aria-label="Close Host Scroll" class="btn-secondary w-9 h-9 p-0">
+          <i class="ph ph-x text-base" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="surface-subtle rounded-2xl p-4 mb-5 grid grid-cols-2 gap-3 text-xs">
+        <div>
+          <span class="text-[var(--text-muted)] block">Event Host:</span>
+          <strong id="ns-scroll-creator" class="text-sm font-bold">Host</strong>
+        </div>
+        <div>
+          <span class="text-[var(--text-muted)] block">Room &amp; PIN:</span>
+          <strong id="ns-scroll-status" class="font-mono text-sm font-bold text-[var(--accent-text)]">SWAP26</strong>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-[var(--border-color)]">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="surface-subtle border-b border-[var(--border-color)]">
+              <th class="py-2.5 px-3.5 font-bold">Member</th>
+              <th class="py-2.5 px-3.5 font-bold">Recipient</th>
+              <th class="py-2.5 px-3.5 font-bold">State</th>
+              <th class="py-2.5 px-3.5 font-bold text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="ns-scroll-tbody" class="divide-y divide-[var(--border-color)]"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: RAMUDU SEETHA ROUND & CHAMPION SUMMARY
+       ========================================================================= -->
+  <div id="rs-result-modal" role="dialog" aria-modal="true" aria-labelledby="rs-result-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="surface-card max-w-lg w-full rounded-3xl p-6 sm:p-8 text-center max-h-[88vh] overflow-y-auto">
+      <span id="rs-result-kicker" class="text-xs font-bold uppercase tracking-wider text-[var(--accent-text)]">
+        Round 1 Outcome
+      </span>
+      <h3 id="rs-result-title" class="font-editorial text-3xl font-bold mt-1 mb-2">
+        Round Result
+      </h3>
+      <p id="rs-result-desc" class="text-xs sm:text-sm text-[var(--text-muted)] mb-5"></p>
+      <div id="rs-result-breakdown" class="space-y-2 mb-6 text-left"></div>
+      <button type="button" id="rs-result-action-btn" onclick="ramuduGame.advanceAfterRound()" class="btn-primary w-full py-3 text-sm">
+        <span>Next Round</span>
+        <i class="ph ph-arrow-right text-base" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION LOGIC
+       ========================================================================= -->
+  <script>
+    /**
+     * Portal Navigation, Mobile Menu & Theme Controller
+     */
+    const portal = {
+      toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.querySelectorAll('.theme-toggle-icon').forEach(icon => {
+          icon.className = isDark
+            ? 'theme-toggle-icon ph ph-sun text-base text-[var(--accent-text)]'
+            : 'theme-toggle-icon ph ph-moon text-base text-[var(--text-main)]';
+        });
+      },
+
+      toggleMobileMenu(event) {
+        if (event) event.stopPropagation();
+        const menu = document.getElementById('mobile-nav-dropdown');
+        const trigger = document.getElementById('mobile-menu-trigger');
+        if (!menu || !trigger) return;
+        const isHidden = menu.classList.toggle('hidden');
+        trigger.setAttribute('aria-expanded', String(!isHidden));
+      },
+
+      closeMobileMenu() {
+        const menu = document.getElementById('mobile-nav-dropdown');
+        const trigger = document.getElementById('mobile-menu-trigger');
+        if (menu) menu.classList.add('hidden');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      },
+
+      notify(message, isError = false) {
+        const banner = document.getElementById('toast-banner');
+        const icon = document.getElementById('toast-icon');
+        const text = document.getElementById('toast-text');
+
+        icon.className = isError
+          ? 'ph ph-warning-circle text-lg text-rose-600 mt-0.5 shrink-0'
+          : 'ph ph-check-circle text-lg text-[var(--accent-text)] mt-0.5 shrink-0';
+        text.textContent = message;
+
+        banner.classList.remove('hidden');
+        clearTimeout(this._timer);
+        this._timer = setTimeout(() => banner.classList.add('hidden'), 3400);
+      },
+
+      goHome() {
+        this.closeMobileMenu();
+        document.getElementById('portal-landing').classList.remove('hidden');
+        document.getElementById('portal-name-swapper').classList.add('hidden');
+        document.getElementById('portal-ramudu-seetha').classList.add('hidden');
+        document.getElementById('portal-show-game').classList.add('hidden');
+      },
+
+      openMode(mode) {
+        this.closeMobileMenu();
+        document.getElementById('portal-landing').classList.add('hidden');
+        document.getElementById('portal-name-swapper').classList.add('hidden');
+        document.getElementById('portal-ramudu-seetha').classList.add('hidden');
+        document.getElementById('portal-show-game').classList.add('hidden');
+
+        if (mode === 'name-swapper') {
+          document.getElementById('portal-name-swapper').classList.remove('hidden');
+          nameSwapper.goToView(1);
+        } else if (mode === 'ramudu-seetha') {
+          document.getElementById('portal-ramudu-seetha').classList.remove('hidden');
+          ramuduGame.openKalyanamModal(true, 'Auspicious Gathering & Royal Chit Round');
+        } else if (mode === 'show-game') {
+          document.getElementById('portal-show-game').classList.remove('hidden');
+          showGame.initStage();
+        }
+      }
+    };
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('mobile-nav-dropdown');
+      const trigger = document.getElementById('mobile-menu-trigger');
+      if (menu && !menu.classList.contains('hidden') &&
+          !menu.contains(e.target) && trigger && !trigger.contains(e.target)) {
+        portal.closeMobileMenu();
+      }
+    });
+
+    /**
+     * Name Swapper Storage & Derangement Engine
+     */
+    class GiftSwapStore {
+      constructor() {
+        this.KEY = 'chitplay_swap_v4';
+      }
+
+      _load() {
+        try {
+          const raw = localStorage.getItem(this.KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      _save(all) {
+        try {
+          localStorage.setItem(this.KEY, JSON.stringify(all));
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      getRoom(code) {
+        const all = this._load();
+        return all[code.trim().toUpperCase()] || null;
+      }
+
+      putRoom(room) {
+        const all = this._load();
+        all[room.code] = room;
+        this._save(all);
+      }
+
+      createEvent({ title, budget, date, code, pin, hostName, overwrite = false }) {
+        const cleanCode = code.trim().toUpperCase();
+        const cleanPin = String(pin).trim();
+        if (cleanCode.length < 4) throw new Error('Room Code must be at least 4 characters.');
+        if (!/^\d{4}$/.test(cleanPin)) throw new Error('Entry PIN must be exactly 4 digits.');
+
+        if (this.getRoom(cleanCode) && !overwrite) {
+          throw new Error(`Room Code "${cleanCode}" already exists. Choose a unique code.`);
+        }
+
+        const room = {
+          code: cleanCode,
+          pin: cleanPin,
+          title,
+          budget,
+          date,
+          createdBy: hostName,
+          isLocked: false,
+          hasAnyDrawn: false,
+          participants: []
+        };
+        this.putRoom(room);
+        return room;
+      }
+
+      joinRoom(code, pin, joinerName) {
+        const room = this.getRoom(code);
+        if (!room) throw new Error('Room Code not found.');
+        if (room.pin !== String(pin).trim()) throw new Error('Incorrect 4-digit PIN.');
+
+        const cleanName = joinerName.trim();
+        const exists = room.participants.some(p => p.name.toLowerCase() === cleanName.toLowerCase());
+        if (!exists) {
+          if (room.isLocked) throw new Error('Room is locked by the Event Host.');
+          if (room.hasAnyDrawn) throw new Error('Chits have already started opening.');
+
+          const spot = this._randomSpot();
+          room.participants.push({
+            id: 'm_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+            name: cleanName,
+            role: 'PARTICIPANT',
+            assignedToId: null,
+            hasDrawn: false,
+            ...spot
+          });
+          if (room.participants.length >= 3) this._derange(room);
+          this.putRoom(room);
+        }
+        return room;
+      }
+
+      addMemberByHost(code, actorName, name) {
+        const room = this.getRoom(code);
+        if (!room) throw new Error('Room not found.');
+        if (room.createdBy.toLowerCase() !== actorName.toLowerCase()) {
+          throw new Error('Only the Event Host can add participants.');
+        }
+        if (room.isLocked) throw new Error('Room is locked.');
+        if (room.hasAnyDrawn) throw new Error('Cannot add members once chits are opened.');
+
+        const clean = name.trim();
+        if (room.participants.some(p => p.name.toLowerCase() === clean.toLowerCase())) {
+          throw new Error(`"${clean}" is already in the Chits Bowl.`);
+        }
+
+        const spot = this._randomSpot();
+        room.participants.push({
+          id: 'm_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          name: clean,
+          role: clean.toLowerCase() === room.createdBy.toLowerCase() ? 'ADMIN' : 'PARTICIPANT',
+          assignedToId: null,
+          hasDrawn: false,
+          ...spot
+        });
+
+        if (room.participants.length >= 3) this._derange(room);
+        this.putRoom(room);
+        return room;
+      }
+
+      removeMember(code, actorName, memberId) {
+        const room = this.getRoom(code);
+        if (!room) throw new Error('Room not found.');
+        if (room.createdBy.toLowerCase() !== actorName.toLowerCase()) {
+          throw new Error('Only the Event Host can remove members.');
+        }
+        if (room.hasAnyDrawn) throw new Error('Cannot remove members after chits are opened.');
+
+        room.participants = room.participants.filter(p => p.id !== memberId);
+        if (room.participants.length >= 3) {
+          this._derange(room);
+        } else {
+          room.participants.forEach(p => { p.assignedToId = null; });
+        }
+        this.putRoom(room);
+        return room;
+      }
+
+      toggleLock(code, actorName) {
+        const room = this.getRoom(code);
+        if (!room) throw new Error('Room not found.');
+        if (room.createdBy.toLowerCase() !== actorName.toLowerCase()) {
+          throw new Error('Only the Event Host can lock or unlock the room.');
+        }
+        room.isLocked = !room.isLocked;
+        this.putRoom(room);
+        return room;
+      }
+
+      shuffleBowl(code, actorName) {
+        const room = this.getRoom(code);
+        if (!room) throw new Error('Room not found.');
+        if (room.createdBy.toLowerCase() !== actorName.toLowerCase()) {
+          throw new Error('Only the Event Host can shuffle the bowl.');
+        }
+        if (room.participants.length < 3) throw new Error('Add at least 3 chits before shuffling.');
+        if (room.hasAnyDrawn) throw new Error('Bowl cannot be shuffled once a chit is opened.');
+
+        room.participants.forEach(p => {
+          const spot = this._randomSpot();
+          p.x = spot.x;
+          p.y = spot.y;
+          p.rot = spot.rot;
+        });
+        this._derange(room);
+        this.putRoom(room);
+        return room;
+      }
+
+      drawChit(code, drawerName) {
+        const room = this.getRoom(code);
+        if (!room) throw new Error('Room not found.');
+        if (room.participants.length < 3) throw new Error('At least 3 chits are needed before opening.');
+
+        const drawer = room.participants.find(p => p.name.toLowerCase() === drawerName.toLowerCase());
+        if (!drawer) throw new Error('Your name is not in this room.');
+
+        if (!drawer.assignedToId) this._derange(room);
+        const target = room.participants.find(p => p.id === drawer.assignedToId);
+        drawer.hasDrawn = true;
+        room.hasAnyDrawn = true;
+        this.putRoom(room);
+
+        return { room, recipientName: target ? target.name : '---' };
+      }
+
+      _randomSpot() {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 12 + Math.random() * 25;
+        return {
+          x: 50 + Math.cos(angle) * radius,
+          y: 50 + Math.sin(angle) * radius,
+          rot: Math.floor(-24 + Math.random() * 48)
+        };
+      }
+
+      _derange(room) {
+        const n = room.participants.length;
+        if (n < 2) return;
+        const perm = Array.from({ length: n }, (_, i) => i);
+        for (let i = n - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * i);
+          [perm[i], perm[j]] = [perm[j], perm[i]];
+        }
+        for (let i = 0; i < n; i++) {
+          room.participants[i].assignedToId = room.participants[perm[i]].id;
+        }
+      }
+    }
+
+    /**
+     * Name Swapper Controller
+     */
+    const nameSwapper = {
+      store: new GiftSwapStore(),
+      user: null,
+      event: null,
+      currentView: 1,
+
+      init() {
+        const dateInput = document.getElementById('ns-event-date');
+        if (dateInput) {
+          dateInput.value = new Date(Date.now() + 3 * 86400000).toISOString().split('T')[0];
+        }
+      },
+
+      goToView(num) {
+        this.currentView = num;
+        [1, 2, 3, 4].forEach(v => {
+          const el = document.getElementById(`ns-view-${v}`);
+          if (el) el.classList.toggle('hidden', v !== num);
+        });
+
+        if (num === 2 && this.user) {
+          document.getElementById('ns-hub-name').textContent = this.user.name;
+        }
+        if (num === 4) {
+          this.renderBowlView();
+        }
+      },
+
+      goBack() {
+        if (this.currentView === 4) {
+          this.goToView(this.isHost() ? 3 : 2);
+        } else if (this.currentView === 3) {
+          this.goToView(2);
+        } else if (this.currentView === 2) {
+          this.goToView(1);
+        } else {
+          portal.goHome();
+        }
+      },
+
+      handleLogin(e) {
+        e.preventDefault();
+        const name = document.getElementById('ns-login-name').value.trim();
+        const role = document.querySelector('input[name="nsRole"]:checked').value;
+        if (!name) return;
+        this.user = { name, role };
+        this.goToView(2);
+      },
+
+      launchQuickDemo() {
+        this.user = { name: 'Murali Chowdary', role: 'ADMIN' };
+        this.event = this.store.createEvent({
+          title: 'Festive Gift Exchange',
+          budget: '₹1,000 / $25',
+          date: '2026-12-25',
+          code: 'SWAP26',
+          pin: '4821',
+          hostName: 'Murali Chowdary',
+          overwrite: true
+        });
+        ['Murali Chowdary', 'Ananya', 'Karthik', 'Meera'].forEach(member => {
+          this.event = this.store.addMemberByHost('SWAP26', 'Murali Chowdary', member);
+        });
+        portal.notify('Demo room SWAP26 loaded with 4 chits.');
+        this.goToView(4);
+      },
+
+      regenerateCredentials() {
+        const prefixes = ['SWAP', 'GIFT', 'FEST', 'TEAM'];
+        const code = prefixes[Math.floor(Math.random() * prefixes.length)] + Math.floor(10 + Math.random() * 89);
+        const pin = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('ns-gen-code').value = code;
+        document.getElementById('ns-gen-pin').value = pin;
+      },
+
+      handleCreateEvent(e) {
+        e.preventDefault();
+        const title = document.getElementById('ns-event-title').value.trim();
+        const budget = document.getElementById('ns-event-budget').value.trim();
+        const date = document.getElementById('ns-event-date').value;
+        const code = document.getElementById('ns-gen-code').value.trim();
+        const pin = document.getElementById('ns-gen-pin').value.trim();
+
+        try {
+          this.user.role = 'ADMIN';
+          this.event = this.store.createEvent({
+            title,
+            budget,
+            date,
+            code,
+            pin,
+            hostName: this.user.name,
+            overwrite: false
+          });
+          this.event = this.store.addMemberByHost(this.event.code, this.user.name, this.user.name);
+          portal.notify(`Created ${this.event.code} (PIN ${this.event.pin}).`);
+          this.goToView(4);
+        } catch (err) {
+          portal.notify(err.message, true);
+        }
+      },
+
+      handleJoinRoom() {
+        const code = document.getElementById('ns-join-code').value;
+        const pin = document.getElementById('ns-join-pin').value;
+        try {
+          this.event = this.store.joinRoom(code, pin, this.user.name);
+          portal.notify(`Joined ${this.event.code} as ${this.user.name}.`);
+          this.goToView(4);
+        } catch (err) {
+          portal.notify(err.message, true);
+        }
+      },
+
+      isHost() {
+        return Boolean(this.user && this.event &&
+          this.event.createdBy.toLowerCase() === this.user.name.toLowerCase());
+      },
+
+      syncDeviceSwitcher() {
+        const box = document.getElementById('ns-device-box');
+        const sel = document.getElementById('ns-device-select');
+        if (!box || !sel || !this.user || !this.event) {
+          if (box) {
+            box.classList.add('hidden');
+            box.classList.remove('flex');
+          }
+          return;
+        }
+
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+
+        const map = new Map();
+        map.set(this.event.createdBy, { name: this.event.createdBy, role: 'ADMIN' });
+        this.event.participants.forEach(p => {
+          if (!map.has(p.name)) map.set(p.name, { name: p.name, role: p.role });
+        });
+        if (!map.has(this.user.name)) map.set(this.user.name, this.user);
+
+        sel.innerHTML = '';
+        map.forEach(u => {
+          const opt = document.createElement('option');
+          opt.value = JSON.stringify(u);
+          const isHostUser = u.name.toLowerCase() === this.event.createdBy.toLowerCase();
+          opt.textContent = `${u.name} (${isHostUser ? 'Host' : 'Participant'})`;
+          if (u.name.toLowerCase() === this.user.name.toLowerCase()) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      },
+
+      switchDevice(rawJson) {
+        this.user = JSON.parse(rawJson);
+        this.renderBowlView();
+        portal.notify(`Viewing as ${this.user.name}.`);
+      },
+
+      dropChit() {
+        if (!this.isHost()) {
+          portal.notify('Only the Event Host can add participants.', true);
+          return;
+        }
+
+        const input = document.getElementById('ns-slip-input');
+        const name = input.value.trim();
+        if (!name) {
+          portal.notify('Write a participant name on the paper slip first.', true);
+          return;
+        }
+
+        try {
+          this.event = this.store.addMemberByHost(this.event.code, this.user.name, name);
+          input.value = '';
+          portal.notify(`Dropped ${name}'s chit into the bowl.`);
+          this.renderBowlView();
+        } catch (err) {
+          portal.notify(err.message, true);
+        }
+      },
+
+      toggleRoomLock() {
+        try {
+          this.event = this.store.toggleLock(this.event.code, this.user.name);
+          portal.notify(this.event.isLocked ? 'Room locked.' : 'Room unlocked.');
+          this.renderBowlView();
+        } catch (err) {
+          portal.notify(err.message, true);
+        }
+      },
+
+      shuffleBowl() {
+        try {
+          this.event = this.store.shuffleBowl(this.event.code, this.user.name);
+          portal.notify('Chits shuffled.');
+          this.renderBowlView();
+        } catch (err) {
+          portal.notify(err.message, true);
+        }
+      },
+
+      renderBowlView() {
+        const ev = this.event;
+        const user = this.user;
+        if (!ev || !user) return;
+
+        const host = this.isHost();
+        document.getElementById('ns-bowl-title').textContent = ev.title;
+        document.getElementById('ns-bowl-creds').textContent = `${ev.code} • PIN ${ev.pin}`;
+        document.getElementById('ns-bowl-meta').textContent = `Budget: ${ev.budget} • Host: ${ev.createdBy}`;
+
+        document.getElementById('ns-scroll-btn').classList.toggle('hidden', !host);
+        document.getElementById('ns-lock-btn').classList.toggle('hidden', !host);
+        document.getElementById('ns-shuffle-btn').classList.toggle('hidden', !host);
+        document.getElementById('ns-writer-card').classList.toggle('hidden', !host);
+        document.getElementById('ns-participant-card').classList.toggle('hidden', host);
+
+        if (host) {
+          document.getElementById('ns-lock-icon').className = ev.isLocked
+            ? 'ph ph-lock text-sm text-[var(--accent-text)]'
+            : 'ph ph-lock-open text-sm';
+          document.getElementById('ns-lock-label').textContent = ev.isLocked ? 'Unlock Room' : 'Lock Room';
+        }
+
+        const mine = ev.participants.find(p => p.name.toLowerCase() === user.name.toLowerCase());
+        const target = mine && mine.assignedToId
+          ? ev.participants.find(p => p.id === mine.assignedToId)
+          : null;
+
+        if (host) {
+          const hostBox = document.getElementById('ns-host-match-card');
+          if (mine && mine.hasDrawn && target) {
+            hostBox.classList.remove('hidden');
+            document.getElementById('ns-host-match-name').textContent = target.name;
+          } else {
+            hostBox.classList.add('hidden');
+          }
+        } else {
+          const partBox = document.getElementById('ns-my-match-box');
+          if (mine && mine.hasDrawn && target) {
+            partBox.classList.remove('hidden');
+            document.getElementById('ns-my-match-name').textContent = target.name;
+          } else {
+            partBox.classList.add('hidden');
+          }
+        }
+
+        document.getElementById('ns-member-count').textContent = ev.participants.length;
+        const roster = document.getElementById('ns-roster-list');
+        roster.innerHTML = '';
+
+        if (ev.participants.length === 0) {
+          roster.innerHTML = `<p class="text-xs text-[var(--text-muted)]">No members in the bowl yet.</p>`;
+        } else {
+          ev.participants.forEach(p => {
+            const row = document.createElement('div');
+            row.className = 'surface-subtle rounded-2xl px-3.5 py-2 flex items-center justify-between text-xs';
+            row.innerHTML = `
+              <span class="font-semibold truncate">${p.name}</span>
+              <span class="text-[11px] text-[var(--text-muted)]">${p.hasDrawn ? 'Opened' : 'Folded'}</span>
+            `;
+            roster.appendChild(row);
+          });
+        }
+
+        const bowl = document.getElementById('ns-circular-bowl');
+        bowl.innerHTML = '';
+
+        if (ev.participants.length === 0) {
+          bowl.innerHTML = `
+            <div class="text-center px-6">
+              <i class="ph ph-envelope-simple text-3xl text-[var(--text-muted)] mb-1"></i>
+              <p class="text-xs font-bold">Bowl is Empty</p>
+              <p class="text-[11px] text-[var(--text-muted)] mt-1">Host can write a name on the paper slip and tap Drop Chit.</p>
+            </div>
+          `;
+        } else {
+          ev.participants.forEach((p, idx) => {
+            const chitBtn = document.createElement('button');
+            chitBtn.type = 'button';
+            chitBtn.className = 'tossed-chit flex flex-col items-center justify-center';
+            chitBtn.style.left = `${p.x}%`;
+            chitBtn.style.top = `${p.y}%`;
+            chitBtn.style.transform = `translate(-50%, -50%) rotate(${p.rot}deg)`;
+            chitBtn.style.zIndex = idx + 2;
+            chitBtn.innerHTML = `
+              <span class="font-editorial text-xs font-bold">Chit #${idx + 1}</span>
+              <i class="ph ph-envelope-open text-lg text-[var(--accent-text)] mt-0.5"></i>
+            `;
+            chitBtn.onclick = () => this.openBowlChit();
+            bowl.appendChild(chitBtn);
+          });
+        }
+
+        this.syncDeviceSwitcher();
+      },
+
+      openBowlChit() {
+        try {
+          const res = this.store.drawChit(this.event.code, this.user.name);
+          this.event = res.room;
+          this.renderBowlView();
+
+          document.getElementById('ns-reveal-code').textContent = this.event.code;
+          document.getElementById('ns-reveal-recipient').textContent = res.recipientName;
+          const modal = document.getElementById('ns-reveal-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        } catch (err) {
+          portal.notify(err.message, true);
+        }
+      },
+
+      reopenMyChit() {
+        const mine = this.event.participants.find(p => p.name.toLowerCase() === this.user.name.toLowerCase());
+        const target = mine && mine.assignedToId
+          ? this.event.participants.find(p => p.id === mine.assignedToId)
+          : null;
+        if (!target) return;
+        document.getElementById('ns-reveal-code').textContent = this.event.code;
+        document.getElementById('ns-reveal-recipient').textContent = target.name;
+        const modal = document.getElementById('ns-reveal-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      },
+
+      closeRevealModal() {
+        const modal = document.getElementById('ns-reveal-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      },
+
+      openAdminScroll() {
+        const ev = this.event;
+        if (!ev) return;
+        document.getElementById('ns-scroll-creator').textContent = ev.createdBy;
+        document.getElementById('ns-scroll-status').textContent = `${ev.code} • PIN ${ev.pin}`;
+
+        const tbody = document.getElementById('ns-scroll-tbody');
+        tbody.innerHTML = '';
+        ev.participants.forEach(p => {
+          const target = ev.participants.find(t => t.id === p.assignedToId);
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="py-2.5 px-3.5 font-semibold">${p.name}</td>
+            <td class="py-2.5 px-3.5 font-bold hero-accent-text">${target ? target.name : 'Need 3+ members'}</td>
+            <td class="py-2.5 px-3.5 text-[var(--text-muted)]">${p.hasDrawn ? 'Opened' : 'Folded'}</td>
+            <td class="py-2.5 px-3.5 text-right">
+              ${!ev.hasAnyDrawn
+                ? `<button type="button" onclick="nameSwapper.removeMember('${p.id}', '${p.name}')" class="text-rose-600 font-semibold hover:underline">Remove</button>`
+                : `<span class="text-[var(--text-muted)]">Locked</span>`}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        const modal = document.getElementById('ns-scroll-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      },
+
+      removeMember(memberId, memberName) {
+        try {
+          this.event = this.store.removeMember(this.event.code, this.user.name, memberId);
+          portal.notify(`Removed ${memberName}.`);
+          this.renderBowlView();
+          this.openAdminScroll();
+        } catch (err) {
+          portal.notify(err.message, true);
+        }
+      },
+
+      closeAdminScroll() {
+        const modal = document.getElementById('ns-scroll-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    };
+
+    /**
+     * Ramudu Seetha Role-Chit, Ramula Vari Kalyanam & Multi-Round Column Scoreboard
+     */
+    const ramuduGame = {
+      ROLES: [
+        { name: 'Rama', basePts: 1000 },
+        { name: 'Seetha', basePts: 0 },
+        { name: 'Lakshmana', basePts: 900 },
+        { name: 'Hanuman', basePts: 800 },
+        { name: 'Ravana', basePts: 700 },
+        { name: 'Bharatha', basePts: 600 },
+        { name: 'Shatrughna', basePts: 500 },
+        { name: 'Vibhishana', basePts: 400 }
+      ],
+
+      state: {
+        roomCode: 'SITA26',
+        hostName: null,
+        activePlayer: null,
+        players: [],
+        roundNumber: 1,
+        bowlChits: [],
+        roundsHistory: [],
+        pendingRoundModal: false
+      },
+
+      goBack() {
+        const arena = document.getElementById('rs-stage-arena');
+        if (arena && !arena.classList.contains('hidden')) {
+          arena.classList.add('hidden');
+          document.getElementById('rs-stage-lobby').classList.remove('hidden');
+          this.renderLobby();
+        } else {
+          portal.goHome();
+        }
+      },
+
+      openKalyanamModal(autoHide = false, subtitle = 'Auspicious Gathering & Royal Chit Round', showRoundAfter = false) {
+        const modal = document.getElementById('kalyanam-modal');
+        const sub = document.getElementById('kalyanam-pair-banner');
+        if (sub) sub.textContent = subtitle;
+        this.state.pendingRoundModal = showRoundAfter;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        clearTimeout(this._timer);
+        if (autoHide) {
+          this._timer = setTimeout(() => this.closeKalyanamModal(), 2600);
+        }
+      },
+
+      closeKalyanamModal() {
+        clearTimeout(this._timer);
+        const modal = document.getElementById('kalyanam-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+
+        if (this.state.pendingRoundModal) {
+          this.state.pendingRoundModal = false;
+          const resModal = document.getElementById('rs-result-modal');
+          resModal.classList.remove('hidden');
+          resModal.classList.add('flex');
+        }
+      },
+
+      handleCreateOrJoin(e, mode) {
+        e.preventDefault();
+        if (mode === 'CREATE') {
+          const name = document.getElementById('rs-host-name').value.trim();
+          if (!name) return;
+          this.state.hostName = name;
+          this.state.activePlayer = name;
+          if (!this.state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+            this.state.players.push({ name });
+          }
+          portal.notify(`Created room ${this.state.roomCode}.`);
+        } else {
+          const name = document.getElementById('rs-join-name').value.trim();
+          const code = document.getElementById('rs-join-code-input').value.trim().toUpperCase();
+          if (code !== this.state.roomCode) {
+            portal.notify(`Room code is ${this.state.roomCode}.`, true);
+            return;
+          }
+          if (!this.state.hostName) this.state.hostName = name;
+          this.state.activePlayer = name;
+          if (!this.state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+            this.state.players.push({ name });
+          }
+          portal.notify(`${name} joined ${code}.`);
+        }
+        this.renderLobby();
+      },
+
+      loadDemoFivePlayers() {
+        const names = ['Murali', 'Krishna', 'Chowdary', 'Shiva', 'Venky'];
+        this.state.players = names.map(name => ({ name }));
+        if (!this.state.hostName) this.state.hostName = 'Murali';
+        this.state.activePlayer = 'Murali';
+        portal.notify('Loaded 5 players.');
+        this.renderLobby();
+      },
+
+      getScaledRoles(count) {
+        const out = [];
+        for (let i = 0; i < count; i++) {
+          if (i < this.ROLES.length) {
+            out.push({ ...this.ROLES[i] });
+          } else {
+            const pts = Math.max(100, 1000 - (i - 1) * 100);
+            out.push({ name: `Royal Role #${i + 1}`, basePts: pts });
+          }
+        }
+        return out;
+      },
+
+      renderLobby() {
+        const count = this.state.players.length;
+        document.getElementById('rs-lobby-count').textContent = count;
+        document.getElementById('rs-room-label').textContent = this.state.roomCode;
+        document.getElementById('rs-start-match-btn').disabled = count < 3;
+
+        const list = document.getElementById('rs-lobby-players');
+        list.innerHTML = count === 0
+          ? `<p class="text-xs text-[var(--text-muted)]">No players joined yet.</p>`
+          : this.state.players.map(p => `
+              <div class="surface-subtle rounded-2xl px-3.5 py-2 flex items-center justify-between text-xs">
+                <span class="font-bold">${p.name}</span>
+                <span class="text-[11px] text-[var(--accent-text)] font-semibold">${p.name === this.state.hostName ? 'Host' : 'Player'}</span>
+              </div>
+            `).join('');
+
+        const preview = document.getElementById('rs-character-preview');
+        preview.innerHTML = this.getScaledRoles(Math.max(3, count)).map(r => {
+          const isRam = r.name === 'Rama';
+          const isSita = r.name === 'Seetha';
+          const scoreHint = isRam ? '1000/0' : (isSita ? '0/1000' : `${r.basePts}`);
+          return `<span class="surface-subtle rounded-full px-3 py-1 font-mono text-[11px] font-semibold">${r.name} (${scoreHint})</span>`;
+        }).join('');
+
+        this.syncPlayerSelector();
+      },
+
+      syncPlayerSelector() {
+        const box = document.getElementById('rs-player-switch-box');
+        const sel = document.getElementById('rs-active-player-select');
+        if (!box || !sel) return;
+        if (this.state.players.length === 0) {
+          box.classList.add('hidden');
+          box.classList.remove('flex');
+          return;
+        }
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        sel.innerHTML = this.state.players.map(p =>
+          `<option value="${p.name}" ${p.name === this.state.activePlayer ? 'selected' : ''}>Viewing: ${p.name}</option>`
+        ).join('');
+      },
+
+      switchActivePlayer(name) {
+        this.state.activePlayer = name;
+        this.renderArena();
+      },
+
+      startRoundOne() {
+        if (this.state.players.length < 3) return;
+        this.state.roundNumber = 1;
+        this.state.roundsHistory = [];
+        document.getElementById('rs-stage-lobby').classList.add('hidden');
+        document.getElementById('rs-stage-arena').classList.remove('hidden');
+        this.prepareRoundBowl();
+      },
+
+      prepareRoundBowl() {
+        const roles = this.getScaledRoles(this.state.players.length);
+        for (let i = roles.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [roles[i], roles[j]] = [roles[j], roles[i]];
+        }
+
+        this.state.bowlChits = roles.map((r, idx) => {
+          const angle = Math.random() * Math.PI * 2;
+          const radius = 12 + Math.random() * 25;
+          return {
+            id: 'rs_' + idx,
+            character: r.name,
+            basePts: r.basePts,
+            pickedBy: null,
+            x: 50 + Math.cos(angle) * radius,
+            y: 50 + Math.sin(angle) * radius,
+            rot: Math.floor(-24 + Math.random() * 48)
+          };
+        });
+        this.renderArena();
+      },
+
+      shuffleChits() {
+        if (this.state.bowlChits.some(c => c.pickedBy !== null)) {
+          portal.notify('Cannot shuffle mid-round.', true);
+          return;
+        }
+        this.prepareRoundBowl();
+        portal.notify('Chits shuffled.');
+      },
+
+      pickChit(chitId) {
+        const player = this.state.activePlayer;
+        if (!player) return;
+        if (this.state.bowlChits.some(c => c.pickedBy === player)) {
+          portal.notify(`${player} already picked a chit.`, true);
+          return;
+        }
+        const chit = this.state.bowlChits.find(c => c.id === chitId);
+        if (!chit || chit.pickedBy) return;
+        chit.pickedBy = player;
+
+        const nextUnpicked = this.state.players.find(
+          p => !this.state.bowlChits.some(c => c.pickedBy === p.name)
+        );
+        if (nextUnpicked) {
+          this.state.activePlayer = nextUnpicked.name;
+        } else {
+          const rama = this.state.bowlChits.find(c => c.character === 'Rama');
+          if (rama && rama.pickedBy) this.state.activePlayer = rama.pickedBy;
+        }
+        this.renderArena();
+      },
+
+      autoPickRemaining() {
+        const unpickedPlayers = this.state.players.filter(
+          p => !this.state.bowlChits.some(c => c.pickedBy === p.name)
+        );
+        const unpickedChits = this.state.bowlChits.filter(c => !c.pickedBy);
+        unpickedPlayers.forEach((p, idx) => {
+          if (unpickedChits[idx]) unpickedChits[idx].pickedBy = p.name;
+        });
+        const rama = this.state.bowlChits.find(c => c.character === 'Rama');
+        if (rama && rama.pickedBy) this.state.activePlayer = rama.pickedBy;
+        this.renderArena();
+      },
+
+      renderArena() {
+        this.syncPlayerSelector();
+        document.getElementById('rs-round-badge').textContent = `Round ${this.state.roundNumber}`;
+
+        const remaining = this.state.bowlChits.filter(c => !c.pickedBy).length;
+        document.getElementById('rs-unpicked-counter').textContent =
+          remaining === 0 ? 'All picked' : `${remaining} remaining`;
+
+        const ramaChit = this.state.bowlChits.find(c => c.character === 'Rama' && c.pickedBy);
+        const banner = document.getElementById('rs-ramudu-announcement');
+        if (ramaChit) {
+          banner.classList.remove('hidden');
+          banner.classList.add('flex');
+          document.getElementById('rs-revealed-ramudu-name').textContent = ramaChit.pickedBy;
+        } else {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }
+
+        const bowl = document.getElementById('rs-circular-bowl');
+        bowl.innerHTML = '';
+        this.state.bowlChits.forEach((c, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tossed-chit flex flex-col items-center justify-center';
+          btn.style.left = `${c.x}%`;
+          btn.style.top = `${c.y}%`;
+          btn.style.transform = `translate(-50%, -50%) rotate(${c.rot}deg)`;
+          btn.style.zIndex = idx + 2;
+          btn.disabled = Boolean(c.pickedBy);
+
+          if (c.pickedBy) {
+            const text = c.character === 'Rama' ? `${c.pickedBy} (Rama)` : `Picked: ${c.pickedBy}`;
+            btn.innerHTML = `<span class="text-[10px] font-bold text-[var(--text-muted)]">${text}</span>`;
+          } else {
+            btn.innerHTML = `
+              <span class="font-editorial text-[10px] font-bold">Chit #${idx + 1}</span>
+              <i class="ph ph-envelope-simple text-base text-[var(--accent-text)]"></i>
+            `;
+            btn.onclick = () => this.pickChit(c.id);
+          }
+          bowl.appendChild(btn);
+        });
+
+        const viewer = this.state.activePlayer;
+        document.getElementById('rs-viewing-player-label').textContent = viewer;
+        const myChit = this.state.bowlChits.find(c => c.pickedBy === viewer);
+        const privBox = document.getElementById('rs-private-chit-box');
+
+        if (!myChit) {
+          privBox.innerHTML = `<p class="text-xs font-semibold">Tap a folded chit for <span class="hero-accent-text">${viewer}</span>.</p>`;
+        } else {
+          const isRam = myChit.character === 'Rama';
+          const isSita = myChit.character === 'Seetha';
+          const ptsInfo = isRam
+            ? '1000 pts if Seetha found (0 if wrong)'
+            : isSita
+              ? '1000 pts if hidden (0 if found)'
+              : `${myChit.basePts} pts`;
+          privBox.innerHTML = `
+            <span class="text-[10px] uppercase tracking-wider text-[var(--accent-text)] font-bold">Your Role</span>
+            <h4 class="font-editorial italic text-2xl sm:text-3xl font-bold my-1">${myChit.character}</h4>
+            <p class="font-mono text-xs font-bold">${ptsInfo}</p>
+          `;
+        }
+
+        const guessPanel = document.getElementById('rs-guess-panel');
+        const guessBtns = document.getElementById('rs-guess-buttons');
+        if (remaining === 0 && ramaChit) {
+          guessPanel.classList.remove('hidden');
+          document.getElementById('rs-phase-heading').textContent = `${ramaChit.pickedBy} (Rama) Guesses Seetha`;
+          document.getElementById('rs-guess-instruction').textContent = `Choose who ${ramaChit.pickedBy} believes is Seetha:`;
+          guessBtns.innerHTML = this.state.players
+            .filter(p => p.name !== ramaChit.pickedBy)
+            .map(p => `<button type="button" onclick="ramuduGame.resolveGuess('${p.name}')" class="btn-secondary py-2.5 px-3 text-xs">${p.name}</button>`)
+            .join('');
+        } else {
+          guessPanel.classList.add('hidden');
+          document.getElementById('rs-phase-heading').textContent = 'Pick Your Character Chit';
+        }
+
+        this.renderScoreboard();
+      },
+
+      resolveGuess(guessedName) {
+        const rama = this.state.bowlChits.find(c => c.character === 'Rama');
+        const seetha = this.state.bowlChits.find(c => c.character === 'Seetha');
+        if (!rama || !seetha) return;
+
+        const hit = seetha.pickedBy.toLowerCase() === guessedName.toLowerCase();
+        const scores = {};
+        const summary = [];
+
+        this.state.bowlChits.forEach(c => {
+          let pts = c.basePts;
+          if (c.character === 'Rama') pts = hit ? 1000 : 0;
+          if (c.character === 'Seetha') pts = hit ? 0 : 1000;
+          scores[c.pickedBy] = pts;
+          summary.push({ player: c.pickedBy, character: c.character, pts });
+        });
+
+        summary.sort((a, b) => b.pts - a.pts);
+        this.state.roundsHistory.push({ round: this.state.roundNumber, scoresByPlayer: scores });
+        this.renderScoreboard();
+
+        document.getElementById('rs-result-kicker').textContent = `Round ${this.state.roundNumber} Summary`;
+        document.getElementById('rs-result-title').textContent = hit ? 'Rama Found Seetha!' : 'Seetha Stayed Hidden!';
+        document.getElementById('rs-result-desc').textContent = hit
+          ? `${rama.pickedBy} matched ${seetha.pickedBy} as Seetha for 1000 points.`
+          : `${rama.pickedBy} guessed ${guessedName}; ${seetha.pickedBy} was Seetha and wins 1000 points.`;
+
+        document.getElementById('rs-result-breakdown').innerHTML = summary.map(item => `
+          <div class="surface-subtle rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs">
+            <span><strong>${item.player}</strong> <span class="text-[var(--text-muted)]">(${item.character})</span></span>
+            <span class="font-mono font-bold text-sm text-[var(--accent-text)]">+${item.pts}</span>
+          </div>
+        `).join('');
+
+        const btn = document.getElementById('rs-result-action-btn');
+        btn.innerHTML = `<span>Start Round ${this.state.roundNumber + 1}</span><i class="ph ph-arrow-right text-base"></i>`;
+        btn.onclick = () => this.advanceAfterRound();
+
+        if (hit) {
+          this.openKalyanamModal(
+            false,
+            `${rama.pickedBy} (Rama) & ${seetha.pickedBy} (Seetha) Matched!`,
+            true
+          );
+        } else {
+          const modal = document.getElementById('rs-result-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      },
+
+      advanceAfterRound() {
+        const modal = document.getElementById('rs-result-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        this.state.roundNumber += 1;
+        this.prepareRoundBowl();
+      },
+
+      endGameForEveryone() {
+        if (this.state.roundsHistory.length === 0) {
+          portal.notify('Play at least one round first.', true);
+          return;
+        }
+
+        const totals = this.state.players.map(p => ({
+          player: p.name,
+          total: this.state.roundsHistory.reduce((acc, r) => acc + (r.scoresByPlayer[p.name] || 0), 0)
+        })).sort((a, b) => b.total - a.total);
+
+        document.getElementById('rs-result-kicker').textContent = 'Final Standings';
+        document.getElementById('rs-result-title').textContent = `Winner: ${totals[0].player}!`;
+        document.getElementById('rs-result-desc').textContent = `Total across ${this.state.roundsHistory.length} round(s).`;
+
+        document.getElementById('rs-result-breakdown').innerHTML = totals.map((row, idx) => `
+          <div class="surface-subtle rounded-2xl px-4 py-3 flex items-center justify-between text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[var(--primary-bg)] text-[var(--primary-ink)] font-mono text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+              <span class="font-bold">${row.player}</span>
+            </div>
+            <span class="font-mono font-bold text-base text-[var(--accent-text)]">${row.total} pts</span>
+          </div>
+        `).join('');
+
+        const btn = document.getElementById('rs-result-action-btn');
+        btn.innerHTML = `<span>Close Summary</span>`;
+        btn.onclick = () => {
+          const modal = document.getElementById('rs-result-modal');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        };
+
+        const modal = document.getElementById('rs-result-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      },
+
+      renderScoreboard() {
+        const players = this.state.players;
+        const rounds = this.state.roundsHistory;
+        document.getElementById('rs-rounds-played-badge').textContent =
+          `${rounds.length} Round${rounds.length === 1 ? '' : 's'} Completed`;
+
+        document.getElementById('rs-scoreboard-thead').innerHTML = `
+          <tr>${players.map(p => `<th class="py-3 px-3 font-bold">${p.name}</th>`).join('')}</tr>
+        `;
+
+        document.getElementById('rs-scoreboard-tbody').innerHTML = rounds.length === 0
+          ? `<tr><td colspan="${players.length}" class="py-6 px-4 font-sans text-xs text-[var(--text-muted)] font-normal">Scores appear under each player’s column after Round 1.</td></tr>`
+          : rounds.map(r => `
+              <tr>${players.map(p => {
+                const pts = r.scoresByPlayer[p.name] ?? 0;
+                return `<td class="py-2.5 px-3 ${pts === 1000 ? 'bg-[var(--sun-yellow)] text-[#2C3540] font-bold' : ''}">${pts}</td>`;
+              }).join('')}</tr>
+            `).join('');
+
+        document.getElementById('rs-scoreboard-tfoot').innerHTML = rounds.length > 0
+          ? `<tr>${players.map(p => {
+              const sum = rounds.reduce((acc, r) => acc + (r.scoresByPlayer[p.name] || 0), 0);
+              return `<td class="py-3 px-3 text-[var(--text-main)]">Total: ${sum}</td>`;
+            }).join('')}</tr>`
+          : '';
+      }
+    };
+
+    /**
+     * Show Game — Interactive Mystery Chits Party Stage
+     */
+    const showGame = {
+      DECKS: {
+        PARTY: [
+          { title: 'Rapid Rhyme', desc: 'Name three words that rhyme with "star" in 5 seconds.' },
+          { title: 'Silent Charade', desc: 'Act out brewing morning filter coffee without speaking.' },
+          { title: 'Two Truths', desc: 'Share two true facts and one fun story for the group to judge.' },
+          { title: 'Quick Trivia', desc: 'Which auspicious festival celebrates Sri Sita Rama’s wedding?' }
+        ],
+        CINEMA: [
+          { title: 'Iconic Dialogue', desc: 'Deliver a famous movie dialogue with dramatic royal expressions.' },
+          { title: 'Hum the Tune', desc: 'Hum a classic song for 8 seconds while the room guesses the film.' },
+          { title: 'Freeze Frame', desc: 'Strike a heroic movie poster pose and hold it until the next turn.' },
+          { title: 'Director’s Cut', desc: 'Describe a blockbuster film in 3 words without naming the hero.' }
+        ],
+        RAPID: [
+          { title: '5-Second Cities', desc: 'Name four South Indian cities before the countdown hits zero.' },
+          { title: 'Tongue Twister', desc: 'Say "Red lorry, yellow lorry" clearly five times in a row.' },
+          { title: 'Reverse Spell', desc: 'Spell the word "CHITPLAY" backward without pausing.' },
+          { title: 'Category Sprint', desc: 'Name five traditional sweets in 7 seconds.' }
+        ]
+      },
+
+      state: {
+        round: 1,
+        deckKey: 'PARTY',
+        customPrompts: [],
+        contestants: ['Aarav', 'Diya', 'Rohan', 'Kavya'],
+        active: 'Aarav',
+        scores: { Aarav: 0, Diya: 0, Rohan: 0, Kavya: 0 },
+        opened: []
+      },
+
+      initStage() {
+        this.renderControls();
+        this.renderChits();
+        this.renderScores();
+      },
+
+      getActivePrompts() {
+        return [...this.DECKS[this.state.deckKey], ...this.state.customPrompts];
+      },
+
+      switchDeck(key) {
+        this.state.deckKey = key;
+        this.state.opened = [];
+        document.getElementById('show-active-prompt').classList.add('hidden');
+        this.renderChits();
+      },
+
+      addCustomPrompt(e) {
+        e.preventDefault();
+        const input = document.getElementById('show-custom-prompt');
+        const text = input.value.trim();
+        if (!text) return;
+        this.state.customPrompts.push({
+          title: 'Custom Mystery Chit',
+          desc: text
+        });
+        input.value = '';
+        portal.notify('Custom chit added to the bowl.');
+        this.renderChits();
+      },
+
+      renderControls() {
+        document.getElementById('show-round-label').textContent = `Show Round ${this.state.round}`;
+        const sel = document.getElementById('show-contestant-select');
+        sel.innerHTML = this.state.contestants.map(name =>
+          `<option value="${name}" ${name === this.state.active ? 'selected' : ''}>${name}</option>`
+        ).join('');
+      },
+
+      setActiveContestant(name) {
+        this.state.active = name;
+      },
+
+      newRoundChits() {
+        this.state.round += 1;
+        this.state.opened = [];
+        document.getElementById('show-active-prompt').classList.add('hidden');
+        this.renderControls();
+        this.renderChits();
+        portal.notify('Mystery chits shuffled & dealt.');
+      },
+
+      renderChits() {
+        const prompts = this.getActivePrompts();
+        const grid = document.getElementById('show-chits-grid');
+        grid.innerHTML = prompts.map((item, idx) => {
+          const isOpened = this.state.opened.includes(idx);
+          return `
+            <button type="button" onclick="showGame.openChit(${idx})"
+              class="surface-card rounded-2xl p-4 text-center hover:border-[var(--border-strong)] transition-colors ${isOpened ? 'opacity-65' : ''}">
+              <span class="font-editorial text-xs font-bold text-[var(--accent-text)] block mb-1">Show Chit #${idx + 1}</span>
+              <span class="text-xs font-semibold">${isOpened ? item.title : 'Tap to Unfold'}</span>
+            </button>
+          `;
+        }).join('');
+      },
+
+      openChit(idx) {
+        const prompts = this.getActivePrompts();
+        const item = prompts[idx];
+        if (!item) return;
+        if (!this.state.opened.includes(idx)) this.state.opened.push(idx);
+        document.getElementById('show-prompt-title').textContent = item.title;
+        document.getElementById('show-prompt-detail').textContent = item.desc;
+        document.getElementById('show-active-prompt').classList.remove('hidden');
+        this.renderChits();
+      },
+
+      awardPoints(pts) {
+        const player = this.state.active;
+        this.state.scores[player] = (this.state.scores[player] || 0) + pts;
+        portal.notify(`Awarded +${pts} pts to ${player}.`);
+        this.renderScores();
+      },
+
+      renderScores() {
+        const list = document.getElementById('show-scoreboard-list');
+        list.innerHTML = this.state.contestants.map(name => `
+          <div class="surface-subtle rounded-2xl p-4 flex items-center justify-between">
+            <span class="font-bold text-sm">${name}</span>
+            <span class="font-mono font-bold text-sm text-[var(--accent-text)]">${this.state.scores[name] || 0} pts</span>
+          </div>
+        `).join('');
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      nameSwapper.init();
+    });
+  </script>
+</body>
+</html>
